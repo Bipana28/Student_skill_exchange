@@ -16,7 +16,8 @@ def create_meet(req):
         http = httplib2.Http(proxy_info=httplib2.proxy_info_from_url(proxy))
         service = build('calendar', 'v3', http=AuthorizedHttp(creds, http=http))
     else:
-        service = build('calendar', 'v3', credentials=creds)    event = service.events().insert(
+        service = build('calendar', 'v3', credentials=creds)
+    event = service.events().insert(
         calendarId='primary', conferenceDataVersion=1, sendUpdates='all',
         body={
             'summary': f'SkillConnect: {req.requested_skill.skill_name}',
