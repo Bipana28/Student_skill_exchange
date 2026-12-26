@@ -1,0 +1,418 @@
+{% extends 'core/base.html' %}
+
+{% block title %}My Profile | SkillBridge{% endblock %}
+
+{% block content %}
+
+<style>
+    .pf-page {
+        max-width: 960px;
+        margin: 40px auto 70px;
+        padding: 0 20px;
+    }
+
+    /* ===== TOP PROFILE CARD ===== */
+
+    .pf-hero {
+        background: #FFFFFF;
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(36, 28, 53, 0.08);
+        overflow: hidden;
+        margin-bottom: 24px;
+    }
+
+    .pf-banner {
+        height: 130px;
+        background: linear-gradient(120deg, #7046CF 0%, #9B7BE8 55%, #B99AFF 100%);
+    }
+
+    .pf-hero-body {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 0 35px 30px;
+        flex-wrap: wrap;
+    }
+
+    .pf-identity {
+        display: flex;
+        align-items: flex-end;
+        gap: 22px;
+    }
+
+    .pf-avatar {
+        width: 112px;
+        height: 112px;
+        min-width: 112px;
+        margin-top: -56px;
+        border-radius: 50%;
+        background: #E8DCFF;
+        color: #7046CF;
+        border: 5px solid #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 44px;
+        font-weight: 700;
+        box-shadow: 0 6px 18px rgba(112, 70, 207, 0.20);
+    }
+
+    .pf-name h1 {
+        font-size: 28px;
+        color: #241C35;
+        margin: 0 0 4px;
+    }
+
+    .pf-name p {
+        color: #756E80;
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .pf-edit-btn {
+        display: inline-block;
+        padding: 11px 24px;
+        border: 1px solid #7046CF;
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: #7046CF;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.25s ease;
+    }
+
+    .pf-edit-btn:hover {
+        background: #7046CF;
+        color: #FFFFFF;
+    }
+
+    /* ===== STATS ===== */
+
+    .pf-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        padding: 0 35px 32px;
+    }
+
+    .pf-stat {
+        background: #F7F4FF;
+        border: 1px solid #E8DCFF;
+        border-radius: 14px;
+        padding: 16px 18px;
+        text-align: center;
+    }
+
+    .pf-stat strong {
+        display: block;
+        font-size: 26px;
+        color: #7046CF;
+    }
+
+    .pf-stat span {
+        font-size: 13px;
+        color: #756E80;
+    }
+
+    /* ===== INFO CARDS ===== */
+
+    .pf-card {
+        background: #FFFFFF;
+        border-radius: 18px;
+        box-shadow: 0 4px 20px rgba(36, 28, 53, 0.06);
+        padding: 30px 35px;
+        margin-bottom: 24px;
+    }
+
+    .pf-card-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 19px;
+        color: #241C35;
+        margin: 0 0 18px;
+    }
+
+    .pf-bio {
+        color: #756E80;
+        font-size: 15px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .pf-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .pf-detail {
+        background: #F7F4FF;
+        border-radius: 12px;
+        padding: 14px 18px;
+    }
+
+    .pf-detail small {
+        display: block;
+        font-size: 12px;
+        color: #A59DAF;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+    }
+
+    .pf-detail span {
+        font-size: 16px;
+        font-weight: 600;
+        color: #241C35;
+    }
+
+    /* ===== SKILLS ===== */
+
+    .pf-skills-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .pf-skills-head h2 {
+        font-size: 22px;
+        color: #241C35;
+        margin: 0;
+    }
+
+    .pf-add-btn {
+        display: inline-block;
+        padding: 11px 22px;
+        border-radius: 10px;
+        background: #7046CF;
+        color: #FFFFFF;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.25s ease;
+    }
+
+    .pf-add-btn:hover {
+        background: #5935A8;
+        transform: translateY(-2px);
+    }
+
+    .pf-skills-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        align-items: start;
+    }
+
+    .pf-col-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #241C35;
+        margin: 0 0 14px;
+    }
+
+    .pf-count {
+        background: #E8DCFF;
+        color: #7046CF;
+        font-size: 12px;
+        padding: 3px 10px;
+        border-radius: 20px;
+    }
+
+    .pf-skill {
+        background: #F7F4FF;
+        border: 1px solid #E8DCFF;
+        border-left: 4px solid #7046CF;
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+        transition: 0.25s ease;
+    }
+
+    .pf-skill.learn {
+        border-left-color: #B99AFF;
+    }
+
+    .pf-skill:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(50, 30, 90, 0.10);
+    }
+
+    .pf-skill h3 {
+        font-size: 17px;
+        color: #241C35;
+        margin: 0 0 8px;
+    }
+
+    .pf-tag {
+        display: inline-block;
+        background: #E8DCFF;
+        color: #7046CF;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+    }
+
+    .pf-skill p {
+        color: #756E80;
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 10px 0 0;
+    }
+
+    .pf-empty {
+        background: #FAF8FF;
+        border: 2px dashed #E0D4FA;
+        border-radius: 12px;
+        padding: 26px 18px;
+        text-align: center;
+        color: #A59DAF;
+        font-size: 14px;
+    }
+        .pf-skill .pf-skill-edit {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 6px 16px;
+        border: 1px solid #7046CF;
+        border-radius: 8px;
+        background: #FFFFFF;
+        color: #7046CF;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    .pf-skill .pf-skill-edit:hover {
+        background: #7046CF;
+        color: #FFFFFF;
+    }
+    @media (max-width: 700px) {
+        .pf-hero-body { padding: 0 22px 24px; justify-content: center; text-align: center; }
+        .pf-identity { flex-direction: column; align-items: center; gap: 12px; }
+        .pf-stats { padding: 0 22px 26px; }
+        .pf-card { padding: 24px 22px; }
+        .pf-details,
+        .pf-skills-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<section class="pf-page">
+
+    <!-- TOP CARD -->
+    <div class="pf-hero">
+        <div class="pf-banner"></div>
+
+        <div class="pf-hero-body">
+            <div class="pf-identity">
+                <div class="pf-avatar">
+                    {{ request.user.first_name|default:request.user.username|first|upper }}
+                </div>
+                <div class="pf-name">
+                    <h1>{{ request.user.get_full_name|default:request.user.username }}</h1>
+                    <p>@{{ request.user.username }}</p>
+                </div>
+            </div>
+
+            <a href="{% url 'edit_profile' %}" class="pf-edit-btn"> Edit Profile</a>
+        </div>
+
+        <div class="pf-stats">
+            <div class="pf-stat">
+                <strong>{{ offered_skills|length }}</strong>
+                <span>Skills I Teach</span>
+            </div>
+            <div class="pf-stat">
+                <strong>{{ wanted_skills|length }}</strong>
+                <span>Skills I Want to Learn</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="pf-card">
+        <h2 class="pf-card-title"> About Me</h2>
+        <p class="pf-bio">{{ profile.bio|default:"No bio added yet." }}</p>
+    </div>
+
+    <!-- ACADEMIC -->
+    <div class="pf-card">
+        <h2 class="pf-card-title"> Academic Details</h2>
+        <div class="pf-details">
+            <div class="pf-detail">
+                <small>Department</small>
+                <span>{{ profile.department|default:"Not added" }}</span>
+            </div>
+            <div class="pf-detail">
+                <small>Semester</small>
+                <span>{{ profile.semester|default:"Not added" }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="pf-card">
+
+        <div class="pf-skills-head">
+            <h2>My Skills</h2>
+            <a href="{% url 'add_skill' %}" class="pf-add-btn"> Add a Skill</a>
+        </div>
+
+        <div class="pf-skills-grid">
+
+            <div>
+                <h3 class="pf-col-title">
+                     I Can Teach
+                    <span class="pf-count">{{ offered_skills|length }}</span>
+                </h3>
+                    {% for skill in offered_skills %}
+                        <div class="pf-skill">
+                            <h3>{{ skill.skill_name }}</h3>
+                            <span class="pf-tag">{{ skill.category }}</span>
+                            {% if skill.description %}
+                                <p>{{ skill.description }}</p>
+                            {% endif %}
+                            <a href="{% url 'edit_skill' skill.pk %}" class="pf-skill-edit">Edit</a>
+                        </div>
+                    {% empty %}
+                
+                    <div class="pf-empty">You haven't added any teaching skills yet.</div>
+                {% endfor %}
+            </div>
+
+            <div>
+                <h3 class="pf-col-title">
+                    I Want to Learn
+                    <span class="pf-count">{{ wanted_skills|length }}</span>
+                </h3>
+
+                {% for skill in wanted_skills %}
+                    <div class="pf-skill learn">
+                        <h3>{{ skill.skill_name }}</h3>
+                        <span class="pf-tag">{{ skill.category }}</span>
+                        {% if skill.description %}
+                            <p>{{ skill.description }}</p>
+                        {% endif %}
+                        <a href="{% url 'edit_skill' skill.pk %}" class="pf-skill-edit">Edit</a>
+                    </div>
+                {% empty %}
+                    <div class="pf-empty">You haven't added any learning skills yet.</div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

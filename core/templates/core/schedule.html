@@ -1,0 +1,32 @@
+<div class="rq-line">
+  {% if r.time_confirmed %}
+    <strong>{{ r.scheduled_at|date:"d M Y, h:i A" }}</strong> (confirmed)
+  {% if r.meet_link %}
+  <div><a href="{{ r.meet_link }}" target="_blank" rel="noopener">Join Google Meet</a></div>
+{% endif %}
+
+  {% elif r.receiver == request.user %}
+    {% if r.slots %}
+      <div>Offered: {% for s in r.slots %}{{ s|date:"d M, h:i A" }}{% if not forloop.last %} | {% endif %}{% endfor %}</div>
+    {% endif %}
+    <form method="POST" action="{% url 'schedule_request' r.pk %}">
+      {% csrf_token %}
+      <input type="datetime-local" name="slot" value="{{ r.slot1|date:'Y-m-d\TH:i' }}">
+<input type="datetime-local" name="slot" value="{{ r.slot2|date:'Y-m-d\TH:i' }}">
+<input type="datetime-local" name="slot" value="{{ r.slot3|date:'Y-m-d\TH:i' }}">
+      <button type="submit" class="rq-accept">{% if r.slots %}Change slots{% else %}Offer slots{% endif %}</button>
+    </form>
+
+  {% elif r.slots %}
+    <form method="POST" action="{% url 'schedule_request' r.pk %}">
+      {% csrf_token %}
+      Pick a time:
+      {% for s in r.slots %}
+        <button type="submit" name="pick" value="{{ s.isoformat }}" class="rq-accept">{{ s|date:"d M, h:i A" }}</button>
+      {% endfor %}
+    </form>
+
+  {% else %}
+    Waiting for the teacher to offer time slots.
+  {% endif %}
+</div>

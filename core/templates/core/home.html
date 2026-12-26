@@ -1,0 +1,111 @@
+{% extends 'core/base.html' %}
+
+{% block title %} SkillBridge{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hx" id="home">
+    <div class="hx-blob hx-blob-1"></div>
+    <div class="hx-blob hx-blob-2"></div>
+
+    <div class="hx-text">
+        <span class="hx-badge">Learn Together, Grow Together</span>
+        <h1>Trade skills.<br><span>Not money.</span></h1>
+        <p>Teach what you know, learn what you don't. Connect with fellow students and exchange skills, completely free.</p>
+
+        <div class="hx-buttons">
+            {% if user.is_authenticated %}
+                <a href="{% url 'explore' %}" class="hx-btn hx-btn-main">Get Started →</a>
+            {% else %}
+                <a href="{% url 'register' %}" class="hx-btn hx-btn-main">Get Started →</a>
+            {% endif %}
+        </div>
+
+        <div class="hx-trust">
+            
+        </div>
+    </div>
+
+    <div class="hx-visual">
+        <div class="hx-card hx-card-a">
+            <div class="hx-avatar">A</div>
+            <h3>Student A</h3>
+            <small>Can teach</small>
+            <span class="hx-tag">Python Programming</span>
+            <small>Wants to learn</small>
+            <span class="hx-tag hx-tag-alt">Graphic Design</span>
+        </div>
+
+        <div class="hx-swap">⇄</div>
+
+        <div class="hx-card hx-card-b">
+            <div class="hx-avatar">B</div>
+            <h3>Student B</h3>
+            <small>Can teach</small>
+            <span class="hx-tag">Graphic Design</span>
+            <small>Wants to learn</small>
+            <span class="hx-tag hx-tag-alt">Python Programming</span>
+        </div>
+    </div>
+</section>
+
+<!-- EXPLORE SKILLS SECTION -->
+
+<section class="explore-section" id="explore">
+
+    <div class="section-heading">
+        <span class="section-tag">Discover Your Potential</span>
+
+        <h2>Explore <span>Skills</span></h2>
+
+        <p>
+            Discover different skills and connect with students
+            who are ready to share their knowledge.
+        </p>
+    </div>
+
+    <div class="skills-container">
+
+        <div class="category-card">
+            <h3>Programming</h3>
+            <p>Learn coding, web development and programming languages.</p>
+            <a href="{% url 'explore' %}">Explore Skills →</a>
+        </div>
+
+        <div class="category-card">
+            <h3>Graphic Design</h3>
+            <p>Explore creativity through digital art and visual design.</p>
+            <a href="{% url 'explore' %}">Explore Skills →</a>
+        </div>
+
+        <div class="category-card">
+            <h3>Communication</h3>
+            <p>Improve public speaking and interpersonal skills.</p>
+            <a href="{% url 'explore' %}">Explore Skills →</a>
+        </div>
+
+        <div class="category-card">
+            <h3>Photography</h3>
+            <p>Learn photography techniques and creative editing.</p>
+            <a href="{% url 'explore' %}">Explore Skills →</a>
+        </div>
+
+        <div class="category-card">
+            <h3>Video Editing</h3>
+            <p>Create engaging videos and learn editing techniques.</p>
+            <a href="{% url 'explore' %}">Explore Skills →</a>
+        </div>
+
+        <div class="category-card">
+            <h3>Language Learning</h3>
+            <p>Learn new languages and improve your fluency.</p>
+            <a href="{% url 'explore' %}">Explore Skills →</a>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+{% endblock %}

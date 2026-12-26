@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate | SkillBridge</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #F1EAFF;
+    font-family: 'DM Sans', sans-serif;
+    color: #30234A;
+}
+
+.wrap {
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.holder {
+    width: 1040px;
+    margin: auto;
+}
+
+@media screen {
+    .holder {
+        zoom: 0.75;
+    }
+}
+
+.cert {
+    width: 1040px;
+    height: 734px;
+    padding: 20px;
+    background: #FFFEFF;
+}
+
+.inner {
+    height: 100%;
+    border: 1px solid #BBA6E8;
+    padding: 55px 75px;
+    text-align: center;
+    position: relative;
+}
+
+.inner::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid #EAE2F8;
+}
+
+.brand {
+    font-size: 13px;
+    letter-spacing: 7px;
+    font-weight: 600;
+    color: #7046CF;
+}
+
+.brand-line {
+    width: 45px;
+    height: 2px;
+    background: #7046CF;
+    margin: 20px auto 30px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    font-weight: 500;
+    margin: 0;
+    color: #4B2E83;
+}
+
+.subtitle {
+    margin-top: 15px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9279C5;
+}
+
+.presented {
+    font-size: 15px;
+    color: #777080;
+    margin-top: 38px;
+}
+
+.name {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #4B2E83;
+    margin: 12px auto 15px;
+}
+
+.name-line {
+    width: 330px;
+    height: 1px;
+    background: #BBA6E8;
+    margin: auto;
+}
+
+.description {
+    font-size: 15px;
+    color: #777080;
+    margin-top: 25px;
+}
+
+.skill {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    font-weight: 600;
+    color: #7046CF;
+    margin-top: 12px;
+}
+
+.details {
+    display: flex;
+    justify-content: center;
+    gap: 65px;
+    margin-top: 55px;
+}
+
+.detail {
+    min-width: 170px;
+}
+
+.detail-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: #4B2E83;
+}
+
+.detail-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #9279C5;
+    margin-top: 8px;
+}
+
+.bottom {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    width: 100%;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #9279C5;
+}
+
+.actions {
+    text-align: center;
+    padding: 15px 0 25px;
+}
+
+button, a {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 0 6px;
+    border-radius: 4px;
+    border: 1px solid #7046CF;
+    font: 500 13px 'DM Sans', sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button {
+    background: #7046CF;
+    color: #FFFFFF;
+}
+
+button:hover {
+    background: #5B36AD;
+}
+
+a {
+    color: #7046CF;
+    background: #FFFFFF;
+}
+
+a:hover {
+    background: #F1EAFF;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+    <div class="holder">
+        <div class="cert" id="cert">
+            <div class="inner">
+
+                <div class="brand">SkillBridge</div>
+
+                <div class="brand-line"></div>
+
+                <h1>Certificate of Participation</h1>
+
+                <div class="subtitle">
+                    Recognising Learning &amp; Knowledge Sharing
+                </div>
+
+                <p class="presented">
+                    This certificate is proudly presented to
+                </p>
+
+                <div class="name">
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </div>
+
+                <div class="name-line"></div>
+
+                <p class="description">
+                    For participating in a peer-to-peer skill exchange session in
+                </p>
+
+                <div class="skill">
+                    {{ skill.skill_name }}
+                </div>
+
+                <div class="details">
+
+                    <div class="detail">
+                        <div class="detail-value">
+                            {{ req.scheduled_at|date:"d M Y"|default:"-" }}
+                        </div>
+                        <div class="detail-label">Session Date</div>
+                    </div>
+
+                    <div class="detail">
+                        <div class="detail-value">
+                            {{ teacher.get_full_name|default:teacher.username }}
+                        </div>
+                        <div class="detail-label">Peer Teacher</div>
+                    </div>
+
+                    <div class="detail">
+                        <div class="detail-value">
+                            SC-{{ req.pk }}
+                        </div>
+                        <div class="detail-label">Certificate ID</div>
+                    </div>
+
+                </div>
+
+                <div class="bottom">
+                    LEARN TOGETHER · GROW TOGETHER
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="actions">
+    <button id="download">Download Certificate</button>
+    <a href="{% url 'my_requests' %}">Back</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.14.0/html2pdf.bundle.min.js"></script>
+
+<script>
+document.getElementById('download').onclick = async function () {
+
+    await document.fonts.ready;
+
+    html2pdf().set({
+        filename: 'SkillBridge-Certificate-SC-{{ req.pk }}.pdf',
+        margin: 0,
+        image: {
+            type: 'jpeg',
+            quality: 0.98
+        },
+        html2canvas: {
+            scale: 2
+        },
+        jsPDF: {
+            unit: 'px',
+            format: [1040, 735],
+            orientation: 'landscape',
+            hotfixes: ['px_scaling']
+        }
+    }).from(document.getElementById('cert')).save();
+
+};
+</script>
+
+</body>
+</html>

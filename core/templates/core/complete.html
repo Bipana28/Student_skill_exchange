@@ -1,0 +1,14 @@
+{% if r.receiver == request.user and r.receiver_done or r.sender == request.user and r.sender_done %}
+    <p class="rq-line">You marked it completed. Awaiting confirmation from the other person.</p>
+{% else %}
+    {% if r.receiver_done or r.sender_done %}
+        <p class="rq-line">The other person marked it completed. Please confirm.</p>
+    {% endif %}
+    <div class="rq-actions">
+        <form method="POST" action="{% url 'complete_request' r.pk %}"
+              onsubmit="return confirm('Mark this exchange as completed?');">
+            {% csrf_token %}
+            <button type="submit" class="rq-accept">Mark as Completed</button>
+        </form>
+    </div>
+{% endif %}

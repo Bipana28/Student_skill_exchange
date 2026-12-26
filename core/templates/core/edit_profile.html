@@ -1,0 +1,246 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Edit Profile | SkillBridge{% endblock %}
+
+{% block content %}
+
+<style>
+    .ep-page {
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px 70px;
+    }
+
+    .ep-card {
+        width: 100%;
+        max-width: 620px;
+        background: #FFFFFF;
+        border-radius: 20px;
+        box-shadow: 0 10px 35px rgba(36, 28, 53, 0.10);
+        overflow: hidden;
+    }
+
+    .ep-banner {
+        height: 100px;
+        background: linear-gradient(120deg, #7046CF 0%, #9B7BE8 55%, #B99AFF 100%);
+    }
+
+    .ep-body {
+        padding: 0 40px 40px;
+    }
+
+    .ep-avatar {
+        width: 96px;
+        height: 96px;
+        margin: -48px auto 16px;
+        border-radius: 50%;
+        background: #E8DCFF;
+        color: #7046CF;
+        border: 5px solid #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        font-weight: 700;
+        box-shadow: 0 6px 18px rgba(112, 70, 207, 0.20);
+    }
+
+    .ep-back {
+        display: inline-block;
+        margin: 18px 0 0;
+        color: #7046CF;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .ep-back:hover { color: #5935A8; }
+
+    .ep-header {
+        text-align: center;
+        margin-bottom: 30px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid #F0EBFA;
+    }
+
+    .ep-header h1 {
+        font-size: 28px;
+        color: #241C35;
+        margin: 0 0 8px;
+    }
+
+    .ep-header h1 span { color: #7046CF; }
+
+    .ep-header p {
+        color: #756E80;
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .ep-field { margin-bottom: 22px; }
+
+    .ep-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .ep-row .ep-field { margin-bottom: 22px; }
+
+    .ep-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #241C35;
+    }
+
+    .ep-input,
+    .ep-textarea {
+        display: block;
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #DED8EA;
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: #241C35;
+        font-size: 15px;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+        outline: none;
+        transition: 0.2s ease;
+    }
+
+    .ep-input:focus,
+    .ep-textarea:focus {
+        border-color: #7046CF;
+        box-shadow: 0 0 0 3px rgba(112, 70, 207, 0.14);
+    }
+
+    .ep-input::placeholder,
+    .ep-textarea::placeholder { color: #A59DAF; }
+
+    .ep-textarea {
+        min-height: 130px;
+        resize: vertical;
+        line-height: 1.6;
+    }
+
+    .ep-actions {
+        display: flex;
+        gap: 14px;
+        margin-top: 28px;
+    }
+
+    .ep-submit {
+        flex: 1;
+        padding: 14px 24px;
+        border: none;
+        border-radius: 10px;
+        background: #7046CF;
+        color: #FFFFFF;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .ep-submit:hover {
+        background: #5935A8;
+        transform: translateY(-2px);
+    }
+
+    .ep-cancel {
+        padding: 13px 26px;
+        border: 1px solid #7046CF;
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: #7046CF;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        transition: 0.2s ease;
+    }
+
+    .ep-cancel:hover { background: #F7F4FF; }
+
+    @media (max-width: 600px) {
+        .ep-body { padding: 0 22px 30px; }
+        .ep-row { grid-template-columns: 1fr; gap: 0; }
+        .ep-actions { flex-direction: column-reverse; }
+    }
+</style>
+
+<section class="ep-page">
+    <div class="ep-card">
+
+        <div class="ep-banner"></div>
+
+        <div class="ep-body">
+
+            <div class="ep-avatar">
+                {{ request.user.first_name|default:request.user.username|first|upper }}
+            </div>
+
+            <div class="ep-header">
+                <h1>Edit Your <span>Profile</span></h1>
+                <p>Keep your student information up to date.</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="ep-field">
+                    <label class="ep-label" for="full_name">Full Name</label>
+                    <input class="ep-input" type="text" id="full_name" name="full_name"
+                           value="{{ request.user.get_full_name }}"
+                           placeholder="Your full name" required>
+                </div>
+
+                <div class="ep-row">
+                    <div class="ep-field">
+                        <label class="ep-label" for="department">Department</label>
+                        <input class="ep-input" type="text" id="department" name="department"
+                               value="{{ profile.department }}"
+                               placeholder="e.g. BIM">
+                    </div>
+
+                    <div class="ep-field">
+                        <label class="ep-label" for="semester">Semester</label>
+                        <input class="ep-input" type="text" id="semester" name="semester"
+                               value="{{ profile.semester }}"
+                               placeholder="e.g. 2nd Semester">
+                    </div>
+                    <div class="form-group">   <!-- use whatever wrapper class Department uses -->
+  <label>Phone <span style="font-weight:400;color:#777;">(optional, shared only after an exchange is accepted)</span></label>
+  <input type="tel" name="phone" value="{{ profile.phone }}" placeholder="+9779812345678">
+</div>
+                </div>
+
+                <div class="ep-field">
+                    <label class="ep-label" for="bio">About Me</label>
+                    <textarea class="ep-textarea" id="bio" name="bio" rows="5"
+                        placeholder="Tell other students about yourself...">{{ profile.bio }}</textarea>
+                </div>
+
+                <div class="ep-actions">
+                    <button type="submit" class="ep-submit">Save Changes</button>
+                    <a href="{% url 'profile' %}" class="ep-cancel">Cancel</a>
+                </div>
+
+            </form>
+
+            <form method="POST" action="{% url 'delete_account' %}"
+                  onsubmit="return confirm('Delete your account permanently? All your skills and profile data will be lost. This cannot be undone.');"
+                  class="ep-delete-form">
+                {% csrf_token %}
+                <button type="submit" class="ep-delete">Delete My Account</button>
+            </form>
+
+    
+        </div>
+    </div>
+</section>
+
+{% endblock %}

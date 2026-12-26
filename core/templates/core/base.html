@@ -1,0 +1,90 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SkillBridge{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=10">
+
+</head>
+
+<body>
+
+    <!-- Common Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            Skill<span>Bridge</span>
+        </div>
+
+        <div class="nav-links">
+            {% if user.is_staff %}
+
+                <!-- ADMIN NAV -->
+                <a href="{% url 'admin_dashboard' %}" class="{% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">Dashboard</a>
+                <a href="/admin/">Django Admin</a>
+
+            {% else %}
+                <!-- STUDENT / VISITOR NAV -->
+                <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+                <a href="{% url 'explore' %}" class="{% if request.resolver_match.url_name == 'explore' %}active{% endif %}">Explore Skills</a>
+{% if user.is_authenticated %}
+    <a href="{% url 'my_requests' %}" class="{% if request.resolver_match.url_name == 'my_requests' %}active{% endif %}">
+        Requests
+        {% if nav_request_count %}
+            <span class="nav-badge">{{ nav_request_count }}</span>
+        {% endif %}
+    </a>
+{% else %}
+    <a href="{% url 'how_it_works' %}" class="{% if request.resolver_match.url_name == 'how_it_works' %}active{% endif %}">How It Works</a>
+    <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
+{% endif %}
+
+            {% endif %}
+        </div>
+
+        <div class="nav-buttons">
+
+            {% if user.is_authenticated %}
+
+                <span class="welcome-user">
+                    Hi, {{ user.first_name|default:user.username }}!
+                </span>
+
+                {% if not user.is_staff %}
+                    <a href="{% url 'profile' %}" class="nav-profile {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">My Profile</a>
+                {% endif %}
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="login-btn">Login</a>
+                <a href="{% url 'register' %}" class="signup-btn">Sign Up</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    <!-- Individual Page Content -->
+    {% block content %}
+    {% endblock %}
+
+   <footer class="site-footer">
+    <div class="site-footer-logo">Skill<span>Bridge</span></div>
+    <p class="site-footer-tag">Share your skills, exchange knowledge, and grow together.</p>
+    <div class="site-footer-line"></div>
+    <p class="site-footer-copy">&copy; 2026 SkillBridge. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

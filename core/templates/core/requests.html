@@ -1,0 +1,370 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Requests | SkillBridge{% endblock %}
+
+{% block content %}
+
+<style>
+    .rq-page {
+        max-width: 860px;
+        margin: 40px auto 70px;
+        padding: 0 20px;
+    }
+
+    .rq-title {
+        font-size: 30px;
+        color: #241C35;
+        margin: 0 0 24px;
+    }
+
+    .rq-title span { color: #7046CF; }
+
+    .rq-section {
+        background: #FFFFFF;
+        border-radius: 18px;
+        box-shadow: 0 4px 20px rgba(36, 28, 53, 0.06);
+        padding: 28px 30px;
+        margin-bottom: 24px;
+    }
+
+    .rq-section h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        color: #241C35;
+        margin: 0 0 18px;
+    }
+
+    .rq-count {
+        background: #E8DCFF;
+        color: #7046CF;
+        font-size: 12px;
+        padding: 3px 10px;
+        border-radius: 20px;
+    }
+
+    .rq-item {
+        background: #F7F4FF;
+        border: 1px solid #E8DCFF;
+        border-left: 4px solid #7046CF;
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+    }
+
+    .rq-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .rq-who {
+        font-size: 16px;
+        font-weight: 700;
+        color: #241C35;
+    }
+
+    .rq-line {
+        color: #756E80;
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 8px 0 0;
+    }
+
+    .rq-line strong { color: #241C35; }
+
+    .rq-msg {
+        background: #FFFFFF;
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin-top: 10px;
+        color: #756E80;
+        font-size: 14px;
+        font-style: italic;
+    }
+
+    .rq-status {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+    }
+
+    .rq-status.PENDING  { background: #FFF4D6; color: #9A6B00; }
+    .rq-status.ACCEPTED { background: #DFF5E3; color: #1E7B34; }
+    .rq-status.REJECTED { background: #FDECEC; color: #D93025; }
+    .rq-status.COMPLETED { background: #E8DCFF; color: #5935A8; }
+    .rq-status.CANCELLED { background: #EEEEEE; color: #6B6B6B; }
+    .rq-contact {
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: #DFF5E3;
+        border-radius: 8px;
+        color: #1E7B34;
+        font-size: 14px;
+    }
+
+        .rq-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .rq-actions form { margin: 0; }
+
+    .rq-accept,
+    .rq-reject {
+        padding: 8px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .rq-accept {
+        border: none;
+        background: #7046CF;
+        color: #FFFFFF;
+    }
+
+    .rq-accept:hover { background: #5935A8; }
+
+    .rq-reject {
+        border: 1px solid #D93025;
+        background: #FFFFFF;
+        color: #D93025;
+    }
+
+    .rq-reject:hover {
+        background: #D93025;
+        color: #FFFFFF;
+    }
+
+    .rq-empty {
+        background: #FAF8FF;
+        border: 2px dashed #E0D4FA;
+        border-radius: 12px;
+        padding: 26px 18px;
+        text-align: center;
+        color: #A59DAF;
+        font-size: 14px;
+    }
+    .rq-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.rq-head .rq-title { margin: 0; }
+
+.rq-viewall {
+    text-decoration: none;
+    background: #7046CF;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.rq-viewall:hover { background: #5935A8; }
+
+.rq-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+.rq-tabs a {
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #756E80;
+    background: #FFFFFF;
+    border: 1px solid #E8DCFF;
+}
+.rq-tabs a.active,
+.rq-tabs a:hover {
+    background: #F1EAFF;
+    color: #7046CF;
+}
+
+.rq-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1px solid #7046CF;
+    background: #FFFFFF;
+    color: #7046CF;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+.rq-profile-btn:hover {
+    background: #7046CF;
+    color: #FFFFFF;
+}
+</style>
+<section class="rq-page">
+
+<div class="rq-head">
+    <h1 class="rq-title">Exchange <span>Requests</span></h1>
+
+    {% if show_all %}
+        <a href="{% url 'my_requests' %}" class="rq-viewall">← Back</a>
+    {% else %}
+        <a href="{% url 'all_requests' %}" class="rq-viewall">View All Requests</a>
+    {% endif %}
+</div>
+{% for m in messages %}<p class="rq-msg">{{ m }}</p>{% endfor %}
+{% if show_all %}
+<div class="rq-tabs">
+    <a href="{% url 'all_requests' %}" class="{% if current == 'all' %}active{% endif %}">All</a>
+    <a href="{% url 'all_requests' %}?filter=received" class="{% if current == 'received' %}active{% endif %}">Received</a>
+    <a href="{% url 'all_requests' %}?filter=sent" class="{% if current == 'sent' %}active{% endif %}">Sent</a>
+    <a href="{% url 'all_requests' %}?filter=completed" class="{% if current == 'completed' %}active{% endif %}">Completed</a>
+    <a href="{% url 'all_requests' %}?filter=cancelled" class="{% if current == 'cancelled' %}active{% endif %}">Cancelled</a>
+</div>
+{% endif %}
+    <!-- RECEIVED -->
+    {% if not show_all or current != 'sent' %}
+    <div class="rq-section">
+        <h2>
+            Received
+            <span class="rq-count">{{ received_total }}</span>
+        </h2>
+        {% for r in received %}
+            <div class="rq-item">
+                <div class="rq-top">
+                    <span class="rq-who">
+                        {{ r.sender.get_full_name|default:r.sender.username }}
+                    </span>
+                    <span class="rq-status {{ r.status }}">{{ r.get_status_display }}</span>
+                </div>
+
+                <p class="rq-line">
+                    Wants to learn <strong>{{ r.requested_skill.skill_name }}</strong> from you.
+                    {% if r.offered_skill %}
+                        In return, they can teach <strong>{{ r.offered_skill.skill_name }}</strong>.
+                    {% endif %}
+                </p>
+
+                {% if r.message %}
+                    <div class="rq-msg">"{{ r.message }}"</div>
+                {% endif %}
+
+                {% if r.status == 'ACCEPTED' or r.status == 'COMPLETED' %}
+                    <div class="rq-contact">
+                        Contact {{ r.sender.first_name|default:r.sender.username }}:
+                        <strong>{{ r.sender.email }}</strong>
+                        {% if r.sender.studentprofile.phone %}
+                            <p>Phone: {{ r.sender.studentprofile.phone }}</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+    {% if r.status == 'ACCEPTED' %}
+        {% include 'core/schedule.html' %}
+        {% if r.time_confirmed %}
+             {% include 'core/complete.html' %}
+        {% endif %}
+    {% endif %}
+                {% if r.status == 'COMPLETED' %}
+    <div class="rq-actions">
+        <a href="{% url 'certificate' r.pk %}" class="rq-profile-btn">View Certificate</a>
+    </div>
+{% endif %}
+                {% if r.status == 'PENDING' %}
+                    <div class="rq-actions">
+                        <form method="POST" action="{% url 'respond_request' r.pk 'accept' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="rq-accept">Accept</button>
+                        </form>
+                        <form method="POST" action="{% url 'respond_request' r.pk 'reject' %}"
+                              onsubmit="return confirm('Reject this request?');">
+                            {% csrf_token %}
+                            <button type="submit" class="rq-reject">Reject</button>
+                        </form>
+                        <a href="{% url 'public_profile' r.sender.username %}" class="rq-profile-btn">View Profile</a>
+                    </div>
+                {% endif %}
+            </div>
+        {% empty %}
+            <div class="rq-empty">No requests received yet.</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- SENT -->
+    {% if not show_all or current != 'received' %}
+    <div class="rq-section">
+        <h2>
+            Sent
+            <span class="rq-count">{{ sent_total }}</span>
+        </h2>
+        {% for r in sent %}
+            <div class="rq-item">
+                <div class="rq-top">
+                    <span class="rq-who">
+                        {{ r.receiver.get_full_name|default:r.receiver.username }}
+                    </span>
+                    <span class="rq-status {{ r.status }}">{{ r.get_status_display }}</span>
+                </div>
+
+                <p class="rq-line">
+                    You asked to learn <strong>{{ r.requested_skill.skill_name }}</strong>.
+                    {% if r.offered_skill %}
+                        You offered <strong>{{ r.offered_skill.skill_name }}</strong>.
+                    {% endif %}
+                </p>
+
+                {% if r.status == 'ACCEPTED' or r.status == 'COMPLETED' %}
+                    <div class="rq-contact">
+                        Contact {{ r.receiver.first_name|default:r.receiver.username }}:
+                        <strong>{{ r.receiver.email }}</strong>
+                        {% if r.receiver.studentprofile.phone %}
+                            <p>Phone: {{ r.receiver.studentprofile.phone }}</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                {% if r.status == 'ACCEPTED' %}
+                    {% include 'core/schedule.html' %}
+                {% if r.time_confirmed %}
+                    {% include 'core/complete.html' %}
+                {% endif %}               {% endif %}
+                {% if r.status == 'COMPLETED' %}
+                <div class="rq-actions">
+                    <a href="{% url 'certificate' r.pk %}" class="rq-profile-btn">View Certificate</a>
+                </div>
+            {% endif %}
+             {% if r.status == 'PENDING' %}
+                    <div class="rq-actions">
+                        <form method="POST" action="{% url 'cancel_request' r.pk %}"
+                              onsubmit="return confirm('Cancel this request?');">
+                            {% csrf_token %}
+                            <button type="submit" class="rq-reject">Cancel</button>
+                        </form>
+                        <a href="{% url 'public_profile' r.receiver.username %}" class="rq-profile-btn">View Profile</a>
+                    </div>
+                {% endif %}
+            </div>
+        {% empty %}
+            <div class="rq-empty">You haven't sent any requests yet.</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}

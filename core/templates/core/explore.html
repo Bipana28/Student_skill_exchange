@@ -1,0 +1,108 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Explore Skills | SkillBridge{% endblock %}
+
+{% block content %}
+
+<section class="explore-hero">
+    <span class="section-tag">Discover & Learn</span>
+    <h1>Explore <span>Skills</span></h1>
+    <p>
+        Discover what other students can teach and find
+        the skills you've always wanted to learn.
+    </p>
+</section>
+
+<section class="explore-content">
+
+    <form method="GET" action="{% url 'explore' %}" class="search-box">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search for a skill...">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if searched %}
+
+        <div class="explore-heading">
+            <h2>
+                Results
+                {% if query %}for "{{ query }}"{% endif %}
+                {% if category %}in {{ category }}{% endif %}
+            </h2>
+            <p>{{ skills|length }} skill{{ skills|length|pluralize }} found.
+               <a href="{% url 'explore' %}">Clear search</a></p>
+        </div>
+
+        <div class="skills-container">
+            {% for skill in skills %}
+                <div class="category-card">
+                    <h3>{{ skill.skill_name }}</h3>
+                    <p>
+                        <strong>{{ skill.category }}</strong><br>
+                        Taught by {{ skill.user.first_name|default:skill.user.username }}
+                    </p>
+                    {% if skill.description %}
+                        <p>{{ skill.description|truncatechars:80 }}</p>
+                    {% endif %}
+
+                   {% if user.is_authenticated %}
+                        <a href="{% url 'skill_detail' skill.pk %}">View Details →</a>
+                    {% else %}
+                        <a href="{% url 'register' %}">View Details →</a>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p>No skills found. Try a different search.</p>
+            {% endfor %}
+        </div>
+
+    {% else %}
+
+        <div class="explore-heading">
+            <h2>Browse Categories</h2>
+            <p>Find something interesting to learn or teach.</p>
+        </div>
+
+        <div class="skills-container">
+
+            <div class="category-card">
+                <h3>Programming</h3>
+                <p>Web development, Python, Java and more.</p>
+                <a href="{% url 'explore' %}?category=Programming">Explore Skills →</a>
+            </div>
+
+            <div class="category-card">
+                <h3>Graphic Design</h3>
+                <p>Digital art, Canva, Photoshop and design.</p>
+                <a href="{% url 'explore' %}?category=Graphic Design">Explore Skills →</a>
+            </div>
+
+            <div class="category-card">
+                <h3>Communication</h3>
+                <p>Public speaking and communication skills.</p>
+                <a href="{% url 'explore' %}?category=Communication">Explore Skills →</a>
+            </div>
+
+            <div class="category-card">
+                <h3>Photography</h3>
+                <p>Photography techniques and creative editing.</p>
+                <a href="{% url 'explore' %}?category=Photography">Explore Skills →</a>
+            </div>
+
+            <div class="category-card">
+                <h3>Video Editing</h3>
+                <p>Video production and editing techniques.</p>
+                <a href="{% url 'explore' %}?category=Video Editing">Explore Skills →</a>
+            </div>
+
+            <div class="category-card">
+                <h3>Language Learning</h3>
+                <p>Learn languages and improve your fluency.</p>
+                <a href="{% url 'explore' %}?category=Language Learning">Explore Skills →</a>
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</section>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Admin Dashboard - SkillBridge{% endblock %}
+
+{% block content %}
+
+<style>
+    .dash { padding: 50px 8%; background: #F7F4FF; }
+    .dash h1 { color: #241C35; font-size: 32px; margin-bottom: 25px; }
+    .dash h1 span { color: #7046CF; }
+    .dash h2 { color: #241C35; font-size: 20px; margin: 40px 0 15px; }
+
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+    .stat-card { background: #fff; border: 1px solid #E8DCFF; border-radius: 14px; padding: 22px; text-align: center; }
+    .stat-card b { display: block; font-size: 30px; color: #7046CF; }
+    .stat-card small { color: #756E80; }
+
+    .table-box { background: #fff; border: 1px solid #E8DCFF; border-radius: 14px; overflow-x: auto; }
+    .dash table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .dash th { background: #F1EAFF; color: #7046CF; text-align: left; padding: 12px 16px; }
+    .dash td { padding: 12px 16px; border-top: 1px solid #F1EAFF; color: #241C35; }
+
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; background: #E8DCFF; color: #7046CF; }
+    .badge.off { background: #FDE2E2; color: #C0392B; }
+
+    .dash-btn { border: none; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; background: #F1EAFF; color: #7046CF; }
+    .dash-btn:hover { background: #E8DCFF; }
+    .dash-btn.danger { background: #FDE2E2; color: #C0392B; }
+    .dash-btn.danger:hover { background: #F9C9C9; }
+</style>
+
+<section class="dash">
+
+    <h1>Admin <span>Dashboard</span></h1>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-card"><b>{{ total_users }}</b><small>Students</small></div>
+        <div class="stat-card"><b>{{ total_skills }}</b><small>Skills</small></div>
+        <div class="stat-card"><b>{{ total_requests }}</b><small>Requests</small></div>
+        <div class="stat-card"><b>{{ pending }}</b><small>Pending</small></div>
+        <div class="stat-card"><b>{{ completed }}</b><small>Completed</small></div>
+    </div>
+
+    <!-- USERS -->
+    <h2>Students</h2>
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>Username</th><th>Email</th><th>Joined</th><th>Status</th><th>Action</th>
+            </tr>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.username }}</td>
+                <td>{{ u.email|default:"-" }}</td>
+                <td>{{ u.date_joined|date:"M d, Y" }}</td>
+                <td>
+                    {% if u.is_active %}
+                        <span class="badge">Active</span>
+                    {% else %}
+                        <span class="badge off">Blocked</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="POST" action="{% url 'admin_toggle_user' u.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="dash-btn {% if u.is_active %}danger{% endif %}">
+                            {% if u.is_active %}Block{% else %}Unblock{% endif %}
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No students yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- SKILLS -->
+    <h2>All Skills</h2>
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>Skill</th><th>Type</th><th>Category</th><th>Owner</th><th>Action</th>
+            </tr>
+            {% for s in skills %}
+            <tr>
+                <td>{{ s.skill_name }}</td>
+                <td><span class="badge">{{ s.skill_type }}</span></td>
+                <td>{{ s.category }}</td>
+                <td>{{ s.user.username }}</td>
+                <td>
+                    <form method="POST" action="{% url 'admin_delete_skill' s.pk %}"
+                          onsubmit="return confirm('Delete this skill?');">
+                        {% csrf_token %}
+                        <button type="submit" class="dash-btn danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No skills yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- RECENT REQUESTS -->
+    <h2>Recent Requests</h2>
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>From</th><th>To</th><th>Skill</th><th>Status</th><th>Date</th>
+            </tr>
+            {% for r in requests %}
+            <tr>
+                <td>{{ r.sender.username }}</td>
+                <td>{{ r.receiver.username }}</td>
+                <td>{{ r.requested_skill.skill_name }}</td>
+                <td><span class="badge">{{ r.status }}</span></td>
+                <td>{{ r.created_at|date:"M d, Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No requests yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

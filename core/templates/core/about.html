@@ -1,0 +1,134 @@
+{% extends 'core/base.html' %}
+
+{% block title %}About Us | SkillBridge{% endblock %}
+
+{% block content %}
+
+
+    <!-- About Hero -->
+    <section class="about-hero">
+
+
+        <h1>Learning Is Better <span>Together.</span></h1>
+
+        <p>
+            SkillBridge is a student-focused platform that brings
+            learners together to share knowledge, exchange skills,
+            and grow through collaboration.
+        </p>
+
+    </section>
+
+
+    <section class="about-story">
+
+        <div class="story-content">
+            <h2>Everyone Has Something <span>to Teach.</span></h2>
+
+            <p>
+                Every student has unique abilities, knowledge,
+                and experiences. At the same time, everyone has
+                something new they want to learn.
+            </p>
+
+            <p>
+                However, finding the right person to exchange
+                knowledge with can be difficult.
+            </p>
+
+            <p>
+                SkillBridge aims to bridge this gap by connecting
+                students who can teach what others want to learn,
+                creating opportunities for mutual growth.
+            </p>
+        </div>
+
+        <div class="story-visual">
+            <h3>Knowledge Has More Value When Shared.</h3>
+            <p>Learn from others. Teach what you know.</p>
+        </div>
+
+    </section>
+
+
+    <section class="mission-section">
+
+        <div class="section-heading">
+            <span class="section-tag">Our Purpose</span>
+            <h2>What Drives <span>Us?</span></h2>
+        </div>
+
+        <div class="mission-container">
+
+            <div class="mission-card">
+                <h3>Our Mission</h3>
+                <p>
+                    To create a collaborative learning environment
+                    where students can exchange skills, share
+                    knowledge, and learn from one another.
+                </p>
+            </div>
+
+            <div class="mission-card">
+                <h3>Our Vision</h3>
+                <p>
+                    To build a community where every student has
+                    the opportunity to teach, learn, connect,
+                    and grow together.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="why-section">
+
+        <div class="section-heading">
+            <span class="section-tag">Why SkillBridge?</span>
+            <h2>Learning Without <span>Limits.</span></h2>
+            <p>
+                More than just learning, it's about sharing
+                opportunities and building connections.
+            </p>
+        </div>
+
+        <div class="why-container">
+
+            <div class="why-card">
+                <h3>Mutual Learning</h3>
+                <p>Both students teach and learn from each other.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Student Connections</h3>
+                <p>Connect with students who share your interests.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Discover Skills</h3>
+                <p>Explore new abilities and share your knowledge.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+    <section class="about-cta">
+
+        <h2>Have a Skill Worth Sharing?</h2>
+
+        <p>
+            Join SkillBridge and turn your knowledge
+            into someone else's opportunity.
+        </p>
+
+        <a href="{% url 'register' %}" class="primary-btn">Join SkillBridge </a>
+
+    </section>
+
+</body>
+{% endblock %}

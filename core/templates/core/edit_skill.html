@@ -1,0 +1,307 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Edit Skill | SkillBridge{% endblock %}
+
+{% block content %}
+
+<style>
+    .as-page {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 50px 20px 70px;
+        background: #F7F4FF;
+    }
+
+    .as-card {
+        width: 100%;
+        max-width: 560px;
+        background: #FFFFFF;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 35px rgba(36, 28, 53, 0.10);
+        text-align: left;
+    }
+
+    .as-back {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #7046CF;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .as-back:hover { color: #5935A8; }
+
+    .as-header {
+        text-align: center;
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #F0EBFA;
+    }
+
+    .as-header h1 {
+        font-size: 30px;
+        color: #241C35;
+        margin: 0 0 8px;
+    }
+
+    .as-header h1 span { color: #7046CF; }
+
+    .as-header p {
+        color: #756E80;
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .as-field { margin-bottom: 22px; }
+
+    .as-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #241C35;
+    }
+
+    .as-optional {
+        font-weight: 400;
+        font-size: 13px;
+        color: #A59DAF;
+    }
+
+    .as-input,
+    .as-select,
+    .as-textarea {
+        display: block;
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #DED8EA;
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: #241C35;
+        font-size: 15px;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+        outline: none;
+        transition: 0.2s ease;
+    }
+
+    .as-input:focus,
+    .as-select:focus,
+    .as-textarea:focus {
+        border-color: #7046CF;
+        box-shadow: 0 0 0 3px rgba(112, 70, 207, 0.14);
+    }
+
+    .as-input::placeholder,
+    .as-textarea::placeholder { color: #A59DAF; }
+
+    .as-textarea {
+        min-height: 110px;
+        resize: vertical;
+        line-height: 1.6;
+    }
+
+    .as-select {
+        appearance: none;
+        -webkit-appearance: none;
+        cursor: pointer;
+        padding-right: 44px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237046CF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+    }
+
+    /* TEACH / LEARN CHOICE */
+
+    .as-types {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .as-type { cursor: pointer; display: block; position: relative; }
+
+    .as-type input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .as-type-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 20px 12px;
+        text-align: center;
+        background: #F7F4FF;
+        border: 2px solid #E8DCFF;
+        border-radius: 12px;
+        transition: 0.2s ease;
+    }
+
+    .as-type-box strong { color: #241C35; font-size: 15px; }
+
+    .as-type-box small { color: #756E80; font-size: 12px; }
+
+    .as-type:hover .as-type-box { border-color: #B99AFF; }
+
+    .as-type input:checked + .as-type-box {
+        background: #E8DCFF;
+        border-color: #7046CF;
+        box-shadow: 0 0 0 3px rgba(112, 70, 207, 0.14);
+    }
+
+    /* BUTTONS */
+
+    .as-actions {
+        display: flex;
+        gap: 14px;
+        margin-top: 30px;
+    }
+
+    .as-submit {
+        flex: 1;
+        padding: 14px 24px;
+        border: none;
+        border-radius: 10px;
+        background: #7046CF;
+        color: #FFFFFF;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .as-submit:hover { background: #5935A8; }
+
+    .as-cancel {
+        padding: 13px 26px;
+        border: 1px solid #7046CF;
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: #7046CF;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        transition: 0.2s ease;
+    }
+
+    .as-cancel:hover { background: #F7F4FF; }
+
+    /* DELETE */
+
+    .as-delete-form {
+        margin-top: 16px;
+        padding-top: 20px;
+        border-top: 1px solid #F0EBFA;
+    }
+
+    .as-delete {
+        width: 100%;
+        padding: 13px 24px;
+        border: 1px solid #D93025;
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: #D93025;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .as-delete:hover {
+        background: #D93025;
+        color: #FFFFFF;
+    }
+
+    @media (max-width: 600px) {
+        .as-card { padding: 28px 20px; }
+        .as-types { grid-template-columns: 1fr; }
+        .as-actions { flex-direction: column-reverse; }
+    }
+</style>
+
+<section class="as-page">
+    <div class="as-card">
+
+        <a href="{% url 'profile' %}" class="as-back">← Back to Profile</a>
+
+        <div class="as-header">
+            <h1>Edit <span>Skill</span></h1>
+            <p>Update your skill details.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="as-field">
+                <label class="as-label" for="skill_name">Skill Name</label>
+                <input class="as-input" type="text" id="skill_name" name="skill_name"
+                       value="{{ skill.skill_name }}" required>
+            </div>
+
+            <div class="as-field">
+                <span class="as-label">What would you like to do?</span>
+                <div class="as-types">
+
+                    <label class="as-type">
+                        <input type="radio" name="skill_type" value="OFFER" required
+                               {% if skill.skill_type == 'OFFER' %}checked{% endif %}>
+                        <span class="as-type-box">
+                            <strong>I Can Teach</strong>
+                            <small>Share what you know</small>
+                        </span>
+                    </label>
+
+                    <label class="as-type">
+                        <input type="radio" name="skill_type" value="WANT" required
+                               {% if skill.skill_type == 'WANT' %}checked{% endif %}>
+                        <span class="as-type-box">
+                            <strong>I Want to Learn</strong>
+                            <small>Find someone to teach you</small>
+                        </span>
+                    </label>
+
+                </div>
+            </div>
+
+            <div class="as-field">
+                <label class="as-label" for="category">Category</label>
+                <select class="as-select" id="category" name="category" required>
+                    {% for c in categories %}
+                        <option value="{{ c }}" {% if skill.category == c %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="as-field">
+                <label class="as-label" for="description">
+                    Description <span class="as-optional">(optional)</span>
+                </label>
+                <textarea class="as-textarea" id="description" name="description" rows="4">{{ skill.description }}</textarea>
+            </div>
+
+            <div class="as-actions">
+                <button type="submit" class="as-submit">Save Changes</button>
+                <a href="{% url 'profile' %}" class="as-cancel">Cancel</a>
+            </div>
+
+        </form>
+
+        <form method="POST" action="{% url 'delete_skill' skill.pk %}"
+              onsubmit="return confirm('Delete this skill? This cannot be undone.');"
+              class="as-delete-form">
+            {% csrf_token %}
+            <button type="submit" class="as-delete">Delete Skill</button>
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}
