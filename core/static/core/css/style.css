@@ -1175,3 +1175,61 @@ body {
     margin-left: 6px;
     padding: 0 5px;
 }
+/* MOBILE */
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 4%;
+    }
+
+    .nav-links,
+    .nav-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    .hero {
+        flex-direction: column;
+        min-height: auto;
+        padding: 40px 5%;
+        gap: 30px;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .hero-content,
+    .hero-visual {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-content h1 { font-size: 32px; }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .skill-card {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .student-one,
+    .student-two {
+        transform: none !important;
+        animation: none !important;
+    }
+}
