@@ -1176,60 +1176,33 @@ body {
     padding: 0 5px;
 }
 /* MOBILE */
-*, *::before, *::after { box-sizing: border-box; }
-
 @media (max-width: 768px) {
-    .navbar {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-        padding: 12px 4%;
+    .navbar { position: static; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 12px 4%; }
+    .nav-links, .nav-buttons { flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; }
+    .nav-links a { font-size: 13px; padding: 6px 10px; }
+
+    /* home hero */
+    .hx { grid-template-columns: minmax(0, 1fr); min-height: auto; padding: 40px 6%; text-align: center; }
+    .hx h1 { font-size: 38px; }
+    .hx-text p { margin: auto; }
+    .hx-buttons, .hx-trust { flex-wrap: wrap; justify-content: center; }
+    .hx-card { width: 100%; max-width: 270px; }
+    .hx-card-a, .hx-card-b { animation: none; transform: none; }
+
+    /* old hero, in case another page uses it */
+    .hero { flex-direction: column; padding: 40px 6%; text-align: center; }
+    .hero-content, .hero-visual { flex: none; width: 100%; }
+    .student-one, .student-two { transform: none; }
+
+    /* all grids become one column */
+    .skills-container, .steps-container, .mission-container,
+    .why-container, .about-story, .signup-container {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .nav-links,
-    .nav-buttons {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 6px;
-        width: 100%;
-    }
-
-    .nav-links a {
-        font-size: 13px;
-        padding: 6px 10px;
-    }
-
-    .hero {
-        flex-direction: column;
-        min-height: auto;
-        padding: 40px 5%;
-        gap: 30px;
-        text-align: center;
-        overflow: hidden;
-    }
-
-    .hero-content,
-    .hero-visual {
-        flex: none;
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .hero-content h1 { font-size: 32px; }
-
-    .hero-buttons {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .skill-card {
-        width: 100%;
-        max-width: 280px;
-    }
-
-    .student-one,
-    .student-two {
-        transform: none !important;
-        animation: none !important;
-    }
+    .about-story { padding: 50px 6%; gap: 30px; }
+    .explore-hero h1, .how-hero h1, .about-hero h1 { font-size: 30px; }
+    .search-box { flex-direction: column; }
+    .search-box button { padding: 13px; }
+    .signup-info, .signup-form-section { padding: 30px 22px; }
 }
