@@ -569,6 +569,7 @@ def schedule_request(request, pk):
             send_notification('Choose a session time',
                               'Your teacher offered time slots. Check your Requests page.',
                               req.sender)
+            messages.success(request, 'Slots sent! Waiting for the student to pick one.')
         else:                               # student picks one
             when = datetime.fromisoformat(request.POST.get('pick', ''))
             if when not in req.slots or when <= timezone.now() or is_busy(req, when):

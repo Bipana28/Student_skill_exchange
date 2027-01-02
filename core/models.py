@@ -111,6 +111,15 @@ class ExchangeRequest(models.Model):
 
     receiver_done = models.BooleanField(default=False)
     sender_done = models.BooleanField(default=False)
+
+    @property
+    def slots(self):
+        return [s for s in (self.slot1, self.slot2, self.slot3) if s]
+
+    def __str__(self):
+        return f"{self.sender.username} -> {self.receiver.username} ({self.status})"
+
+
 class Review(models.Model):
     exchange = models.ForeignKey(ExchangeRequest, on_delete=models.CASCADE)
     reviewer = models.ForeignKey(User, on_delete=models.CASCADE, related_name='reviews_given')
@@ -121,11 +130,3 @@ class Review(models.Model):
 
     class Meta:
         unique_together = ('exchange', 'reviewer')
-
-    @property
-    def slots(self):
-        return [s for s in (self.slot1, self.slot2, self.slot3) if s]
-    
-    def __str__(self):
-        return f"{self.sender.username} -> {self.receiver.username} ({self.status})"    
-    
