@@ -17,6 +17,10 @@ from django.core.mail import send_mail
 from django.conf import settings
 from .meet import create_meet
 from django.contrib.auth.password_validation import validate_password
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import ExchangeRequest, Review
 
 
 CATEGORIES = ["Programming", "Graphic Design", "Communication", "Photography",
@@ -603,3 +607,28 @@ def certificate(request, pk):
         return redirect('my_requests')
     return render(request, 'core/certificate.html',
                   {'req': req, 'skill': skill, 'teacher': teacher})
+
+
+@login_required
+def add_review(request, pk):
+    ex = get_object_or_404(ExchangeRequest, pk=pk, status='COMPLETED')
+    if request.user == ex.sender:
+        other = ex.receiver
+    elif request.user == ex.receiver:
+        other = ex.sender
+    else:
+        return redirect('my_requests')
+    if Review.objects.filter(exchange=ex, reviewer=request.user).exists():
+        messages.info(request, 'You already reviewed this exchange.')
+        return redirect('my_requests')
+    if request.method == 'POST':
+        rating = request.POST.get('rating')
+        if rating in ['1', '2', '3', '4', '5']:
+            Review.objects.update_or_create(
+                exchange=ex, reviewer=request.user,
+                defaults={'reviewee': other, 'rating': int(rating),
+                          'comment': request.POST.get('comment', '')})
+            messages.success(request, 'Review saved!')
+            return redirect('my_requests')
+
+    return render(request, 'core/add_review.html', {'other': other})

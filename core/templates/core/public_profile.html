@@ -251,6 +251,17 @@
                 {% endfor %}
             </div>
         </details>
+<div class="pp-section">
+    <h2>Reviews ({{ profile_user.reviews_received.count }})</h2>
+    {% for r in profile_user.reviews_received.all %}
+        <div class="pp-info-item" style="margin-bottom: 10px;">
+            <span>{{ r.reviewer.get_full_name|default:r.reviewer.username }} · {{ r.rating }}/5 ★</span>
+            <strong>{{ r.comment|default:"No comment" }}</strong>
+        </div>
+    {% empty %}
+        <p class="pp-empty">No reviews yet.</p>
+    {% endfor %}
+</div>
 
         <p class="pp-privacy">
             Contact details are shared only after an exchange is accepted.

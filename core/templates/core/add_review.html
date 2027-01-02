@@ -1,0 +1,71 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Review | SkillBridge{% endblock %}
+
+{% block content %}
+<style>
+    .rv-card {
+        max-width: 480px;
+        margin: 50px auto 70px;
+        padding: 30px;
+        background: #FFFFFF;
+        border-radius: 18px;
+        box-shadow: 0 4px 20px rgba(36, 28, 53, 0.08);
+    }
+    .rv-card h2 { margin: 0 0 20px; color: #241C35; }
+    .rv-card h2 span { color: #7046CF; }
+    .rv-card label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #241C35;
+    }
+    .rv-card select,
+    .rv-card textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        margin-bottom: 18px;
+        border: 1px solid #E8DCFF;
+        border-radius: 10px;
+        background: #F7F4FF;
+        font: inherit;
+        font-size: 14px;
+    }
+    .rv-card textarea { min-height: 110px; resize: vertical; }
+    .rv-card button {
+        width: 100%;
+        padding: 11px;
+        border: none;
+        border-radius: 10px;
+        background: #7046CF;
+        color: #FFFFFF;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .rv-card button:hover { background: #5935A8; }
+</style>
+
+<div class="rv-card">
+    <h2>Review <span>{{ other.get_full_name|default:other.username }}</span></h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        <label for="rating">Rating</label>
+        <select name="rating" id="rating" required>
+            <option value="">Choose rating</option>
+            <option value="5">★★★★★ Excellent</option>
+            <option value="4">★★★★ Good</option>
+            <option value="3">★★★ Okay</option>
+            <option value="2">★★ Poor</option>
+            <option value="1">★ Bad</option>
+        </select>
+
+        <label for="comment">Comment</label>
+        <textarea name="comment" id="comment" placeholder="How was the exchange?"></textarea>
+
+        <button type="submit">Submit Review</button>
+    </form>
+</div>
+{% endblock %}

@@ -282,6 +282,8 @@
                 {% if r.status == 'COMPLETED' %}
     <div class="rq-actions">
         <a href="{% url 'certificate' r.pk %}" class="rq-profile-btn">View Certificate</a>
+   
+        <a href="{% url 'add_review' r.pk %}" class="rq-profile-btn">Leave a Review</a>
     </div>
 {% endif %}
                 {% if r.status == 'PENDING' %}
@@ -346,6 +348,9 @@
                 {% if r.status == 'COMPLETED' %}
                 <div class="rq-actions">
                     <a href="{% url 'certificate' r.pk %}" class="rq-profile-btn">View Certificate</a>
+                   
+                     <a href="{% url 'add_review' r.pk %}" class="rq-profile-btn">Leave a Review</a>
+   
                 </div>
             {% endif %}
              {% if r.status == 'PENDING' %}

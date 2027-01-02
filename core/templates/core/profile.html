@@ -412,7 +412,22 @@
 
         </div>
     </div>
+    <!-- REVIEWS -->
+    <div class="pf-card">
+        <h2 class="pf-card-title">
+            Reviews About Me
+            <span class="pf-count">{{ request.user.reviews_received.count }}</span>
+        </h2>
 
+        {% for r in request.user.reviews_received.all %}
+            <div class="pf-detail" style="margin-bottom: 12px;">
+                <small>{{ r.reviewer.get_full_name|default:r.reviewer.username }} · {{ r.rating }}/5 ★</small>
+                <span>{{ r.comment|default:"No comment" }}</span>
+            </div>
+        {% empty %}
+            <div class="pf-empty">No reviews yet.</div>
+        {% endfor %}
+    </div>
 </section>
 
 {% endblock %}

@@ -37,6 +37,7 @@ urlpatterns = [
     path('requests/all/', views.all_requests, name='all_requests'),
     path('requests/<int:pk>/schedule/', views.schedule_request, name='schedule_request'),
     path('requests/<int:pk>/certificate/', views.certificate, name='certificate'),
+    path('review/<int:pk>/', views.add_review, name='add_review'),
     path('requests/<int:pk>/<str:action>/', views.respond_request, name='respond_request'),
 
 ]
